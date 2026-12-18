@@ -37,6 +37,7 @@ const app = new App({
             await client.reactions.add({
                 name: 'xd_tongue',
                 channel: event.channel,
+                // @ts-ignore
                 timestamp: response.ts
             });
         }
