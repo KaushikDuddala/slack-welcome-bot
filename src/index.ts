@@ -21,24 +21,27 @@ const app = new App({
   signingSecret: process.env.SLACK_SIGNING_SECRET!,
 });
 
+
+
+
 (async () => {
+
+    app.command('/meowzers', async ({ command, ack, respond }) => {
+        await ack();
+        await respond(`:${cat_emojis[Math.floor(Math.random() * cat_emojis.length)]}:`)
+    })
+    
     app.event('member_joined_channel', async ({ event, say, client }) => {
         if(event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}>, welcome :D`)
+            const response = await say(`<@${event.user}>, welcome :D`)
             await client.reactions.add({
                 name: 'xd_tongue',
                 channel: event.channel,
-                timestamp: event.event_ts
+                timestamp: response.ts
             });
         }
     });
 
-    app.command('/meow', async ({command, ack, respond }) => {
-        await ack();
-        await respond(`:${cat_emojis[Math.floor(Math.random() * cat_emojis.length)]}:`)
-    })
-
-    
 
   await app.start(process.env.PORT || 3000);
 
